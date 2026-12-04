@@ -247,9 +247,9 @@ func runWithConfig(config *Config) {
 	}
 
 	// Process file inputs
-	for _, fileInput := range config.Inputs {
+	for i := range config.Inputs {
 		wg.Add(1)
-		go processFile(&fileInput, g)
+		go processFile(&config.Inputs[i], g)
 	}
 
 	wg.Wait()
